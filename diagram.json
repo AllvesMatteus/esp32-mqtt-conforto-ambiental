@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "author": "Mateus Alves - RA 10730716",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -38.1,
+      "left": -149.4,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "55"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 48.2,
+      "left": 182.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 12,
+      "left": 350,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 100,
+      "left": 335,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v20",
+        "h90"
+      ]
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v40",
+        "h70"
+      ]
+    ],
+    [
+      "dht1:SDA",
+      "esp:15",
+      "blue",
+      [
+        "v135",
+        "h240"
+      ]
+    ],
+    [
+      "relay1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "h-30",
+        "v100",
+        "h-180"
+      ]
+    ],
+    [
+      "relay1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h-20",
+        "v45",
+        "h-55"
+      ]
+    ],
+    [
+      "relay1:IN",
+      "esp:4",
+      "orange",
+      [
+        "h-35",
+        "v55",
+        "h-45"
+      ]
+    ],
+    [
+      "esp:5V",
+      "relay1:COM",
+      "red",
+      [
+        "h-25",
+        "v70",
+        "h345",
+        "v-135"
+      ]
+    ],
+    [
+      "relay1:NO",
+      "led1:A",
+      "green",
+      [
+        "h25",
+        "v-20"
+      ]
+    ],
+    [
+      "led1:C",
+      "r1:1",
+      "black",
+      [
+        "v35"
+      ]
+    ],
+    [
+      "r1:2",
+      "esp:GND.3",
+      "black",
+      [
+        "h15",
+        "v65",
+        "h-290"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
